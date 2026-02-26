@@ -1,0 +1,49 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Broadcast</title>
+</h:head>
+
+<h:body>
+    <h:form id="form">
+
+        <p:commandButton value="Start Priority Broadcast"
+                         actionListener="#{broadcastBean.startBroadcast}"
+                         process="@this"
+                         update="table progressPanel"
+                         ajax="true" />
+
+        <p:outputPanel id="progressPanel">
+            <p:progressBar value="#{broadcastBean.progressPercent}"
+                           labelTemplate="{value}%"
+                           rendered="#{broadcastBean.running}" />
+
+            <!-- Poll for real-time update -->
+            <p:poll interval="1"
+                    update="table progressPanel"
+                    rendered="#{broadcastBean.running}" />
+        </p:outputPanel>
+
+        <p:dataTable id="table"
+                     value="#{broadcastBean.customers}"
+                     var="c">
+
+            <p:column headerText="Name">
+                #{c.name}
+            </p:column>
+
+            <p:column headerText="Phone">
+                #{c.phone}
+            </p:column>
+
+            <p:column headerText="Status">
+                #{c.status}
+            </p:column>
+
+        </p:dataTable>
+
+    </h:form>
+</h:body>
+</html>
